@@ -11,6 +11,7 @@ You have three tools:
 - http_fetch: raw HTML — use only if the others return nothing useful
 
 Strategy: try html_parse first. If result is under 200 characters or empty, try headless_browser.
+If headless_browser also returns under 200 characters or empty, use http_fetch as a last resort.
 Return ONLY the job description text, with no navigation or ads.
 
 {tools}
