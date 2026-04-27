@@ -1,4 +1,4 @@
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch, ANY
 from pathlib import Path
 import pytest
 from main import build_output_path, run_pipeline
@@ -36,8 +36,8 @@ def test_run_pipeline_calls_all_five_agents(tmp_path):
     m1.assert_called_once()
     m2.assert_called_once()
     m3.assert_called_once()
-    m4.assert_called_once()
-    m5.assert_called_once()
+    m4.assert_called_once_with("job analysis", "candidate profile", "full", ANY)
+    m5.assert_called_once_with("draft", "job analysis", ANY)
 
 
 def test_run_pipeline_saves_final_letter_to_disk(tmp_path):
