@@ -1,0 +1,10 @@
+ollama:
+  model: "llama3"                    # placeholder — replace with your Ollama model name
+  base_url: "http://localhost:11434" # placeholder — Ollama API base URL
+
+cover_letter:
+  format: "full"        # "full" (with header/sign-off) or "body_only" (paste-ready)
+  default_resume: ""    # optional: set a default resume path to avoid --resume flag
+
+output:
+  directory: "output"
