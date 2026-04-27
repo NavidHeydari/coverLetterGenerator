@@ -3,19 +3,21 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 _SYSTEM = """You are a job requirements analyst. Extract and structure the key information from the job description.
 
-Return your analysis in exactly this format:
+Return your analysis in exactly this format (replace the examples with actual content from the job posting):
 
 REQUIRED QUALIFICATIONS:
-- [each required qualification on its own line]
+- Python 3+ years
+- AWS/Cloud experience
 
 PREFERRED QUALIFICATIONS:
-- [each preferred qualification on its own line]
+- Kubernetes expertise
+- Previous startup experience
 
 ROLE CONTEXT:
-- Company tone: [formal / casual / startup / corporate]
-- Seniority: [junior / mid / senior / lead / staff]
-- Domain: [industry or technical domain]
-- Key responsibilities: [2-3 most important responsibilities]"""
+- Company tone: startup
+- Seniority: mid
+- Domain: cloud infrastructure / software engineering
+- Key responsibilities: design scalable APIs, mentor junior engineers, own deployment pipeline"""
 
 
 def run_job_analyzer(job_description: str, llm: ChatOllama) -> str:
